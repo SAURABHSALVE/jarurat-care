@@ -1,16 +1,65 @@
-# React + Vite
+# Jarurat Care - Cancer Awareness & Support
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A premium, minimalist web application designed to raise awareness about cancer, provide support, and rally the community for a cause.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+-   **Minimalist & Lavish Design**: Using advanced CSS techniques like gradients, smooth animations, and clean typography.
+-   **Dynamic Animations**:
+    -   Staggered entrance animations for text and buttons.
+    -   Scroll progress bar.
+    -   Interactive hover effects on logos and buttons.
+    -   "Text Reveal" curtain effects.
+-   **Responsive Layout**: Fully optimized for desktops, tablets, and mobile devices.
+-   **Interactive Contact Form**: Features focus animations and form validation.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+-   **Frontend**: React (Vite)
+-   **Styling**: Pure CSS (Variables, Flexbox, Grid, Keyframe Animations)
+-   **Deployment**: Ready for Vercel
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+-   Node.js (v14 or higher)
+-   npm
+
+### Installation
+
+1.  Clone the repository:
+    ```bash
+    git clone https://github.com/SAURABHSALVE/jarurat-care.git
+    ```
+2.  Navigate to the project directory:
+    ```bash
+    cd jarurat-care
+    ```
+3.  Install dependencies:
+    ```bash
+    npm install
+    ```
+4.  Run the development server:
+    ```bash
+    npm run dev
+    ```
+
+## Building for Production
+
+To create a production-ready build:
+
+```bash
+npm run build
+```
+
+## Deployment on Vercel
+
+1.  Push your code to GitHub.
+2.  Login to [Vercel](https://vercel.com).
+3.  Click "Add New Project" and import this repository.
+4.  Vercel will automatically detect Vite. Click **Deploy**.
+
+---
+
+**Together we fight, together we win.**
