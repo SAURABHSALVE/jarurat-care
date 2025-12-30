@@ -8,13 +8,20 @@ const Hero = () => {
 
   return (
     <section className="hero">
-      <div className="hero-content animate-fade-in">
+      <div className="hero-content animate-fade-up">
         <h1>Strength in Unity</h1>
-        <p>Together we fight, together we win. Supporting every step of the journey against cancer.</p>
-        <button onClick={scrollToContact} className="cta-button animate-float">
-          Get Involved
-        </button>
+        <p>Together we fight, together we win. Empowering lives through awareness, support, and unwavering hope.</p>
+        <div className="hero-btn-group">
+          <button onClick={scrollToContact} className="cta-button">
+            Get Involved
+          </button>
+          <button className="cta-button secondary">
+            Learn More
+          </button>
+        </div>
       </div>
+
+      {/* Wave Separator removed */}
     </section>
   );
 };

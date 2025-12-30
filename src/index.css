@@ -1,17 +1,23 @@
 :root {
-  --primary: #4AD7D1; /* Hopeful Teal */
-  --primary-dark: #38b2ac;
-  --secondary: #FF85A1; /* Compassion Pink */
-  --dark: #1A202C;
-  --light: #F7FAFC;
-  --text-main: #2D3748;
-  --text-light: #718096;
-  --glass: rgba(255, 255, 255, 0.85);
-  --glass-border: rgba(255, 255, 255, 0.3);
-  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --primary: #2EC4B6;
+  /* Refined Teal */
+  --primary-dark: #23988d;
+  --secondary: #FF9F1C;
+  /* Warm Accent (replacing pink for a unique 'Hope' contrast) */
+  --accent-pink: #FF85A1;
+  /* Keeping pink for softness */
+  --dark: #0f172a;
+  --light: #f8fafc;
+  --text-main: #334155;
+  --text-light: #64748b;
+  --glass: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-high: rgba(255, 255, 255, 0.9);
+  --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
   --font-serif: 'Playfair Display', serif;
   --font-sans: 'Inter', sans-serif;
-  --transition: all 0.3s ease;
+  --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* Bouncy transition */
 }
 
 * {
@@ -24,19 +30,41 @@ body {
   font-family: var(--font-sans);
   background-color: var(--light);
   color: var(--text-main);
-  line-height: 1.6;
+  line-height: 1.7;
   overflow-x: hidden;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(46, 196, 182, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(255, 133, 161, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(255, 159, 28, 0.05) 0px, transparent 50%);
+  background-attachment: fixed;
+  animation: bgPulse 20s ease-in-out infinite;
 }
 
-h1, h2, h3, h4 {
+@keyframes bgPulse {
+  0% {
+    background-position: 0% 50%;
+    background-size: 100% 100%;
+  }
+
+  50% {
+    background-size: 110% 110%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+    background-size: 100% 100%;
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-serif);
   color: var(--dark);
   margin-bottom: 1rem;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 button {
@@ -46,38 +74,119 @@ button {
   font-family: var(--font-sans);
 }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
 }
 
-/* Utilities for Glassmorphism */
-.glass-panel {
-  background: var(--glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow);
-  border-radius: 16px;
+::-webkit-scrollbar-track {
+  background: var(--light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Utilities */
+.section-padding {
+  padding: 6rem 20px;
 }
 
 /* Animations */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
+@keyframes floatInfinite {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.8s ease-out forwards;
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
-.animate-float {
-  animation: float 4s ease-in-out infinite;
+.animate-fade-up {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+.float-element {
+  animation: floatInfinite 6s ease-in-out infinite;
+}
+
+.animate-zoom-in {
+  animation: zoomIn 0.8s ease-out forwards;
+}
+
+/* Animation Visibility Classes for Scroll Observer */
+.fade-in,
+.slide-in-left,
+.slide-in-right,
+.zoom-in-scroll {
+  opacity: 0;
+  transition: opacity 1s ease-out, transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.fade-in {
+  transform: translateY(30px);
+}
+
+.slide-in-left {
+  transform: translateX(-50px);
+}
+
+.slide-in-right {
+  transform: translateX(50px);
+}
+
+.zoom-in-scroll {
+  transform: scale(0.9);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slide-in-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide-in-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.zoom-in-scroll.visible {
+  opacity: 1;
+  transform: scale(1);
 }
