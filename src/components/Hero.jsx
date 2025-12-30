@@ -8,7 +8,7 @@ const Hero = () => {
 
   return (
     <section className="hero">
-      <div className="hero-content animate-fade-up">
+      <div className="hero-content">
         <h1>Strength in Unity</h1>
         <p>Together we fight, together we win. Empowering lives through awareness, support, and unwavering hope.</p>
         <div className="hero-btn-group">

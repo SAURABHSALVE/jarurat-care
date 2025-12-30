@@ -9,8 +9,19 @@ import './index.css';
 
 function App() {
 
+  const [scrollProgress, setScrollProgress] = React.useState(0);
+
   // Minimalist scroll animation trigger
   useEffect(() => {
+    const handleScroll = () => {
+      const totalScroll = document.documentElement.scrollTop;
+      const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scroll = `${totalScroll / windowHeight}`;
+      setScrollProgress(Number(scroll));
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -22,11 +33,17 @@ function App() {
     const animatedElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .zoom-in-scroll');
     animatedElements.forEach((el) => observer.observe(el));
 
-    return () => animatedElements.forEach((el) => observer.unobserve(el));
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      animatedElements.forEach((el) => observer.unobserve(el));
+    };
   }, []);
 
   return (
     <div className="App">
+      <div className="scroll-progress-container">
+        <div className="scroll-progress-bar" style={{ width: `${scrollProgress * 100}%` }}></div>
+      </div>
       <Navbar />
       <Hero />
       <QuoteSection />

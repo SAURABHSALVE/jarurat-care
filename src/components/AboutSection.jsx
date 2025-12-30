@@ -6,10 +6,10 @@ const AboutSection = () => {
     return (
         <section className="about-section">
             <div className="about-container">
-                <div className="about-image zoom-in-scroll">
+                <div className="about-image zoom-in-scroll delay-200">
                     <img src={priyankaImg} alt="Priyanka Joshi" />
                 </div>
-                <div className="about-content slide-in-right">
+                <div className="about-content slide-in-right delay-400">
                     <h2>About the Founder</h2>
                     <h3>Bridging the Gap in Cancer Care</h3>
                     <p>

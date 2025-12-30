@@ -31,7 +31,7 @@ const ContactForm = () => {
             <h2>Get in Touch</h2>
             <div className="contact-form-container">
                 <form onSubmit={handleSubmit}>
-                    <div className="form-group">
+                    <div className="input-group">
                         <label htmlFor="name" className="form-label">Full Name</label>
                         <input
                             type="text"
@@ -43,9 +43,10 @@ const ContactForm = () => {
                             onChange={handleChange}
                             required
                         />
+                        <span className="input-highlight"></span>
                     </div>
 
-                    <div className="form-group">
+                    <div className="input-group">
                         <label htmlFor="email" className="form-label">Email Address</label>
                         <input
                             type="email"
@@ -57,9 +58,10 @@ const ContactForm = () => {
                             onChange={handleChange}
                             required
                         />
+                        <span className="input-highlight"></span>
                     </div>
 
-                    <div className="form-group">
+                    <div className="input-group">
                         <label htmlFor="message" className="form-label">Message</label>
                         <textarea
                             id="message"
@@ -69,6 +71,7 @@ const ContactForm = () => {
                             value={formData.message}
                             onChange={handleChange}
                         ></textarea>
+                        <span className="input-highlight"></span>
                     </div>
 
                     <button type="submit" className="submit-btn" disabled={submitted}>
